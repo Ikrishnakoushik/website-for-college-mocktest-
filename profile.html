@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile | QIS College of Engineering</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Background Animated Blobs -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"
+            style="background: radial-gradient(circle, rgba(16, 185, 129, 0.4) 0%, transparent 70%);"></div>
+        <div class="blob blob-2"
+            style="background: radial-gradient(circle, rgba(79, 70, 229, 0.4) 0%, transparent 70%);"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header>
+        <a href="index.html" class="logo">QIS<span>.</span></a>
+        <button class="hamburger">☰</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="college.html">College</a></li>
+            <li><a href="academics.html">Academics</a></li>
+            <li><a href="placement.html">Placement</a></li>
+            <li><a href="admissions.html">Admissions</a></li>
+        </ul>
+        <div class="nav-buttons" id="auth-buttons">
+            <!-- Dynamically populated by auth state -->
+            <button class="btn btn-outline" id="logout-btn">Log Out</button>
+            <a href="profile.html" class="btn btn-primary" style="display:flex; align-items:center; gap:0.5rem;">
+                <span style="font-size:1.2rem;">👤</span> My Profile
+            </a>
+        </div>
+    </header>
+
+    <main style="padding-top: 100px;">
+        <section style="padding-top: 4rem;">
+            <div style="max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 3rem;">
+
+                <!-- Sidebar Profile Card -->
+                <div class="glass-card reveal" style="text-align: center; height: fit-content; padding: 3rem 2rem;">
+                    <div
+                        style="width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); display: flex; align-items: center; justify-content: center; font-size: 4rem; color: #fff; margin: 0 auto 1.5rem auto; box-shadow: 0 10px 30px var(--primary-glow);">
+                        👨‍🎓
+                    </div>
+                    <h2 id="profile-name" style="color: #fff; margin-bottom: 0.5rem; font-size: 1.8rem;">Student
+                        Applicant</h2>
+                    <p style="color: var(--primary-color); font-weight: 600; margin-bottom: 0.5rem;">Application ID:
+                        #QIS-2601</p>
+                    <p id="profile-email" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem;">
+                        applicant@domain.com</p>
+
+                    <button class="btn btn-outline" style="width: 100%; margin-bottom: 1rem;">Edit Profile</button>
+                    <button id="cancel-app-btn" class="btn btn-outline"
+                        style="width: 100%; color: #ef4444; border-color: rgba(239, 68, 68, 0.3);">Cancel
+                        Application</button>
+                </div>
+
+                <!-- Main Dashboard Details -->
+                <div class="reveal" style="display: flex; flex-direction: column; gap: 2rem; transition-delay: 0.2s;">
+
+                    <!-- Application Status -->
+                    <div id="app-status-card" class="glass-card" style="border-left: 5px solid #10b981;">
+                        <h3
+                            style="font-size: 1.5rem; color: #fff; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                            📋 Admission Status</h3>
+
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; background: rgba(0,0,0,0.3); border-radius: 12px; margin-bottom: 1rem;">
+                            <div>
+                                <p style="color: var(--text-muted); font-size: 0.9rem;">Program Applied</p>
+                                <h4 id="profile-program"
+                                    style="color: #fff; font-size: 1.2rem; text-transform: uppercase;">B.Tech
+                                    (Undergraduate)</h4>
+                            </div>
+                            <div style="text-align: right;">
+                                <p style="color: var(--text-muted); font-size: 0.9rem;">Current Phase</p>
+                                <span
+                                    style="background: rgba(16, 185, 129, 0.2); color: #10b981; padding: 0.3rem 1rem; border-radius: 20px; font-weight: 600; display: inline-block; margin-top: 0.3rem;">Under
+                                    Review</span>
+                            </div>
+                        </div>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">Your pre-registration has been
+                            successfully submitted. The admissions cell is currently validating your aggregate marks and
+                            rankings. You will receive an offer letter email if shortlisted.</p>
+                    </div>
+
+                    <!-- Required Documents -->
+                    <div id="docs-card" class="glass-card">
+                        <h3
+                            style="font-size: 1.5rem; color: #fff; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                            📁 Document Uploads</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">Please upload
+                            the following documents to complete your file.</p>
+
+                        <div
+                            style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; border-bottom: 1px solid var(--glass-border);">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <span style="font-size: 1.5rem;">📄</span>
+                                <div>
+                                    <p style="color: #fff;">10th / SSC Memo</p>
+                                    <p style="color: var(--text-muted); font-size: 0.8rem;">PDF or JPG, Max 2MB</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" id="upload-btn-1" onclick="simulateUpload(this)"
+                                style="padding: 0.5rem 1rem; font-size: 0.9rem;">Upload</button>
+                        </div>
+
+                        <div
+                            style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; border-bottom: 1px solid var(--glass-border);">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <span style="font-size: 1.5rem;">📄</span>
+                                <div>
+                                    <p style="color: #fff;">Intermediate / 10+2 Memo</p>
+                                    <p style="color: var(--text-muted); font-size: 0.8rem;">PDF or JPG, Max 2MB</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" id="upload-btn-2" onclick="simulateUpload(this)"
+                                style="padding: 0.5rem 1rem; font-size: 0.9rem;">Upload</button>
+                        </div>
+
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <span style="font-size: 1.5rem;">🆔</span>
+                                <div>
+                                    <p style="color: #fff;">Aadhar Card Verification</p>
+                                    <p style="color: #10b981; font-size: 0.8rem;">✓ Verified automatically</p>
+                                </div>
+                            </div>
+                            <span style="color: var(--text-muted); font-style: italic;">Complete</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; 2026 QIS College of Engineering. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Inline script exclusively for profile data rendering securely
+        document.addEventListener('DOMContentLoaded', () => {
+            const userState = JSON.parse(localStorage.getItem('qisAppState'));
+            if (userState && userState.isAuthenticated) {
+                document.getElementById('profile-name').textContent = userState.user.fname + ' ' + userState.user.lname;
+                document.getElementById('profile-email').textContent = userState.user.email;
+
+                const hasApplied = userState.user.applicationStatus !== 'Not Applied';
+                if (hasApplied) {
+                    document.getElementById('profile-program').textContent = userState.user.program || 'B.Tech';
+                } else {
+                    document.getElementById('app-status-card').innerHTML = `
+                        <h3 style="font-size: 1.5rem; color: #fff; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">📋 Admission Status</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 1.1rem;">You have not yet started a pre-registration application for any program.</p>
+                        <a href="admissions.html" class="btn btn-primary" style="display: inline-block; padding: 1rem 3rem;">Start Application Now</a>
+                    `;
+                    document.getElementById('docs-card').style.display = 'none';
+                    document.getElementById('cancel-app-btn').style.display = 'none';
+                }
+            } else {
+                // If not logged in, redirect to sign in
+                window.location.href = 'signin.html';
+            }
+
+            // Cancel Application Logic
+            const cancelBtn = document.getElementById('cancel-app-btn');
+            if (cancelBtn) {
+                cancelBtn.addEventListener('click', () => {
+                    const confirmCancel = confirm("Are you sure you want to cancel your admission application? This cannot be undone.");
+                    if (confirmCancel) {
+                        let userState = JSON.parse(localStorage.getItem('qisAppState'));
+                        let users = JSON.parse(localStorage.getItem('qisUsers') || '[]');
+
+                        // Update current session
+                        userState.user.applicationStatus = 'Not Applied';
+                        userState.user.program = null;
+                        localStorage.setItem('qisAppState', JSON.stringify(userState));
+
+                        // Update "database"
+                        const userIndex = users.findIndex(u => u.email === userState.user.email);
+                        if (userIndex >= 0) {
+                            users[userIndex].applicationStatus = 'Not Applied';
+                            users[userIndex].program = null;
+                            localStorage.setItem('qisUsers', JSON.stringify(users));
+                        }
+
+                        alert("Your application has been successfully cancelled.");
+                        window.location.reload();
+                    }
+                });
+            }
+        });
+
+        // Simulate File Uploading
+        function simulateUpload(btnElement) {
+            // Create a hidden file input on the fly
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = '.pdf,.jpg,.jpeg';
+
+            fileInput.onchange = e => {
+                const file = e.target.files[0];
+                if (file) {
+                    // Simulate a quick network upload delay
+                    const originalText = btnElement.innerText;
+                    btnElement.innerText = 'Uploading...';
+                    btnElement.style.opacity = '0.7';
+                    btnElement.disabled = true;
+
+                    setTimeout(() => {
+                        btnElement.innerText = 'Uploaded ✅';
+                        btnElement.style.background = 'rgba(16, 185, 129, 0.2)';
+                        btnElement.style.color = '#10b981';
+                        btnElement.style.borderColor = '#10b981';
+                        btnElement.style.opacity = '1';
+                    }, 1500);
+                }
+            };
+
+            // Trigger the file browser dialog
+            fileInput.click();
+        }
+    </script>
+</body>
+
+</html>
